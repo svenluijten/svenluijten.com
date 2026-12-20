@@ -36,7 +36,8 @@ return [
     ],
 
     'oggy' => [
-        'url' => env('OGGY_URL'),
+        'url' => env('OGGY_URL', 'https://oggy.luijten.dev'),
+        'key' => env('OGGY_KEY'),
     ],
 
 ];
