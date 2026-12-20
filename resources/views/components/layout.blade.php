@@ -38,8 +38,10 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:image" content="{!! oggy($title, $description) !!}">
-    <meta property="og:image:alt" content="{{ $title . ' - ' . $description }}">
+    @if ($ogImage = oggy($title, $description))
+        <meta property="og:image" content="{{ $ogImage }}">
+        <meta property="og:image:alt" content="{{ $title . ' - ' . $description }}">
+    @endif
 </head>
 
 <body class="min-h-screen bg-tertiary font-system text-ink antialiased">
