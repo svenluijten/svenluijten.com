@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Article;
 use App\Models\BlogPost;
 use App\Models\Concert;
+use App\Models\Link;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 use League\CommonMark\ConverterInterface;
@@ -32,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
             'article' => Article::class,
             'concert' => Concert::class,
             'blog-post' => BlogPost::class,
+            'link' => Link::class,
         ]);
     }
 }
