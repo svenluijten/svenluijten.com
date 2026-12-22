@@ -43,7 +43,7 @@ class Link extends Model
     protected function preview(): Attribute
     {
         return Attribute::make(
-            get: fn () => Str::limit(StripMarkdown::make()->execute($this->attributes['content']), 120),
+            get: fn () => Str::limit(StripMarkdown::make()->execute($this->attributes['content']), 120, preserveWords: true),
         )->shouldCache();
     }
 }

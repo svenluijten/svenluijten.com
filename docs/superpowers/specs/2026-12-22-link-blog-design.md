@@ -28,7 +28,9 @@ library and no `HasFactory`; tests use `LinkFactory::new()`. Register `link` in 
 ## Pages and admin
 
 - `GET /links` (`links.index`): published links, newest first. The title goes to the subject; the date
-  is the permalink.
+  is the permalink. Each year is a strip of torn-out clippings that scrolls sideways, laid out like
+  masonry in two lanes, with a short preview of the commentary. A clipping's look follows from its ID,
+  so it stays the same when links are added. (Design picked from mockups after the plan was written.)
 - `GET /links/{link}` (`links.show`): the subject is the prominent link at the top, with its domain,
   followed by the commentary. Drafts are viewable by slug, as with blog posts.
 - A Filament resource mirroring blog posts, including the feed ID page, plus a required subject URL

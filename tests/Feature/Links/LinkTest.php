@@ -27,6 +27,13 @@ class LinkTest extends TestCase
         $this->assertSame('example.com', $link->subject_domain);
     }
 
+    public function test_its_preview_ends_on_a_whole_word(): void
+    {
+        $link = LinkFactory::new()->make(['content' => str_repeat('extraordinary ', 20)]);
+
+        $this->assertStringEndsWith(' extraordinary...', $link->preview);
+    }
+
     public function test_it_hides_drafts_and_scheduled_links(): void
     {
         $published = LinkFactory::new()->create();
