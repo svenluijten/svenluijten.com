@@ -25,8 +25,9 @@ class LinkForm
                     ->columnSpanFull(),
 
                 TextInput::make('title')
-                    ->afterStateUpdated(function (Get $get, Set $set, ?string $state) {
-                        if (! $get('is_slug_changed_manually') && filled($state)) {
+                    ->afterStateUpdated(function (Get $get, Set $set, ?string $state, string $operation) {
+                        // Editing a title must not change the address of a link that's already out there.
+                        if ($operation === 'create' && ! $get('is_slug_changed_manually') && filled($state)) {
                             $set('slug', Str::slug($state));
                         }
                     })

@@ -40,6 +40,12 @@ class LinkPagesTest extends TestCase
             ->assertDontSee('A link for tomorrow');
     }
 
+    public function test_the_index_has_no_pinned_header(): void
+    {
+        // Clippings have gaps between them, so a pinned header would show through.
+        $this->get('/links')->assertOk()->assertDontSee('header-fade', false);
+    }
+
     public function test_the_index_previews_long_commentary(): void
     {
         LinkFactory::new()->create(['content' => str_repeat('Quite a lot to say. ', 20).'The very end.']);

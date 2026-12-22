@@ -73,6 +73,25 @@ class LinkResourceTest extends TestCase
         $this->assertSame('A better title', $link->fresh()->title);
     }
 
+    public function test_editing_the_title_keeps_the_slug(): void
+    {
+        $link = LinkFactory::new()->create(['title' => 'Teh thing', 'slug' => 'teh-thing-of-this-test']);
+
+        Livewire::test(EditLink::class, ['record' => $link->ulid])
+            ->fillForm(['title' => 'The thing'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('teh-thing-of-this-test', $link->fresh()->slug);
+    }
+
+    public function test_a_new_link_gets_its_slug_from_the_title(): void
+    {
+        Livewire::test(CreateLink::class)
+            ->fillForm(['title' => 'The thing'])
+            ->assertSchemaStateSet(['slug' => 'the-thing']);
+    }
+
     public function test_it_edits_the_feed_id(): void
     {
         $link = LinkFactory::new()->create();

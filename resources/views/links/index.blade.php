@@ -1,6 +1,6 @@
 @php use Illuminate\Support\Str; @endphp
-{{-- Only the intro is on paper; the clippings lie straight on the cream. --}}
-<x-layout title="Links" description="Things Sven found elsewhere on the web, with a bit of commentary" :paper="false" :sticky="true">
+{{-- Only the intro is on paper; the clippings lie straight on the cream. A sticky header would show through between them. --}}
+<x-layout title="Links" description="Things Sven found elsewhere on the web, with a bit of commentary" :paper="false">
     <x-slot:meta>
         <link href="{{ url('/feeds/links.xml') }}" type="application/atom+xml" rel="alternate" title="Sven Luijten's Links">
     </x-slot>

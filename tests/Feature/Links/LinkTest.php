@@ -34,6 +34,14 @@ class LinkTest extends TestCase
         $this->assertStringEndsWith(' extraordinary...', $link->preview);
     }
 
+    public function test_long_previews_keep_text_after_a_less_than_sign(): void
+    {
+        $link = LinkFactory::new()->make(['content' => 'I <3 this article so much. '.str_repeat('More words. ', 30)]);
+
+        $this->assertStringStartsWith('I <3 this article so much. More words.', $link->preview);
+        $this->assertStringEndsWith('...', $link->preview);
+    }
+
     public function test_it_hides_drafts_and_scheduled_links(): void
     {
         $published = LinkFactory::new()->create();
