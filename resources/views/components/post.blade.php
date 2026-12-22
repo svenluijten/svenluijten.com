@@ -10,6 +10,7 @@
         'articles' => 'articles',
         'concerts' => 'concert log',
         'blog-posts' => 'blog',
+        'links' => 'link blog',
     };
 @endphp
 
@@ -18,8 +19,12 @@
         <h1 class="mb-3">{{ $title }}</h1>
 
         <p class="font-system text-sm uppercase tracking-wide text-ink-muted">
-            Published on
-            <time datetime="{{ $publishedAt->toDateString() }}">{{ $publishedAt->format('F jS, Y') }}</time>
+            @if ($publishedAt)
+                Published on
+                <time datetime="{{ $publishedAt->toDateString() }}">{{ $publishedAt->format('F jS, Y') }}</time>
+            @else
+                Draft
+            @endif
         </p>
     </header>
 
