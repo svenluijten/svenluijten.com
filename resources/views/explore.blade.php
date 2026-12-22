@@ -28,6 +28,13 @@
         </div>
     </x-section>
 
+    <x-section title="Links">
+        <div class="prose">
+            <a href="{{ route('links.index') }}" class="link">My link blog</a> is where I share things I've come across elsewhere on
+            the web, along with a bit of commentary on each of them.
+        </div>
+    </x-section>
+
     <x-section title="Projects">
         <div class="prose">
             <a href="{{ route('projects.index') }}" class="link">My projects</a> are the things I've built and/or maintain,
