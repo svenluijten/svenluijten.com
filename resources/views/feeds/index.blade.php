@@ -57,6 +57,16 @@
                         <td class="py-3 px-4 align-text-top">Atom</td>
                         <td class="py-3 px-4 align-text-top">All my blog posts. Sorted by publish date, latest first.</td>
                     </tr>
+
+                    <tr class="border-t border-line">
+                        <td class="py-3 px-4 align-text-top whitespace-nowrap">
+                            <a href="{{ url('feeds/links.xml') }}" class="link">
+                                <code class="code">/feeds/links.xml</code>
+                            </a>
+                        </td>
+                        <td class="py-3 px-4 align-text-top">Atom</td>
+                        <td class="py-3 px-4 align-text-top">Links to things I found elsewhere, with my commentary. Titles open the linked page. Sorted by publish date, latest first.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

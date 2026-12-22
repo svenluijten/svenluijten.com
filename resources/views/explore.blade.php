@@ -51,6 +51,7 @@
                 <li><a href="{{ url('/feeds/articles.xml') }}" class="link"><code class="code">/feeds/articles.xml</code></a> contains only the articles I write.</li>
                 <li><a href="{{ url('/feeds/concerts.xml') }}" class="link"><code class="code">/feeds/concerts.xml</code></a> only contains the concert logs.</li>
                 <li><a href="{{ url('/feeds/blog-posts.xml') }}" class="link"><code class="code">/feeds/blog-posts.xml</code></a> only contains my blog posts.</li>
+                <li><a href="{{ url('/feeds/links.xml') }}" class="link"><code class="code">/feeds/links.xml</code></a> only contains my links.</li>
             </ul>
 
             <p>This same list can be found on <a href="{{ route('feeds.index') }}" class="link">the dedicated <code class="code">/feeds</code> page</a>.</p>

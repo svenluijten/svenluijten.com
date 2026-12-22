@@ -21,6 +21,12 @@
         </author>
         <published>{{ $entry->published->format(DateTimeInterface::ATOM) }}</published>
         <link href="{{ $entry->url }}" rel="alternate" type="text/html"/>
+@if ($entry->permalink)
+        <link href="{{ $entry->permalink }}" rel="related" type="text/html"/>
+@endif
+@if ($entry->html)
+        <content type="html" xml:base="{{ url('/') }}">{{ $entry->html }}</content>
+@endif
     </entry>
 @endforeach
 </feed>
