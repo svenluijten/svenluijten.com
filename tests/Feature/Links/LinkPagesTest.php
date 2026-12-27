@@ -66,26 +66,18 @@ class LinkPagesTest extends TestCase
             ->assertDontSeeText('Read the rest');
     }
 
-    public function test_the_index_groups_links_by_year_without_overlapping(): void
+    public function test_the_index_lists_links_by_year_newest_first(): void
     {
         Link::query()->withoutGlobalScopes()->delete();
-        LinkFactory::new()->create(['published_at' => '2025-06-01']);
-        $newest = LinkFactory::new()->create(['published_at' => '2026-06-30']);
-        LinkFactory::new()->count(6)->create(['published_at' => '2026-06-01']);
+        LinkFactory::new()->create(['title' => 'From last year', 'published_at' => '2025-06-01']);
+        LinkFactory::new()->create(['title' => 'An older one', 'published_at' => '2026-06-01']);
+        LinkFactory::new()->create(['title' => 'The newest one', 'published_at' => '2026-06-30']);
 
-        $years = $this->get('/links')->assertOk()->viewData('years');
+        $response = $this->get('/links')
+            ->assertSeeTextInOrder(['2026', 'The newest one', 'An older one', '2025', 'From last year']);
 
-        $this->assertSame([2026, 2025], $years->keys()->all());
-        $this->assertTrue($years[2026]->first()['link']->is($newest));
-
-        foreach ($years[2026]->groupBy('lane') as $clippings) {
-            $end = 0;
-
-            foreach ($clippings as $clipping) {
-                $this->assertGreaterThanOrEqual($end, $clipping['column']);
-                $end = $clipping['column'] + $clipping['span'];
-            }
-        }
+        $this->assertSame([2, 1], $response->viewData('years')->map->count()->values()->all());
+        $response->assertDontSee('clipping-strip', false);
     }
 
     public function test_a_link_page_shows_its_subject_and_commentary(): void

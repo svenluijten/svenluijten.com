@@ -12,29 +12,19 @@
         </p>
     </x-paper>
 
-    @foreach ($years as $year => $clippings)
-        <clipping-strip class="mb-8 block">
-            <div class="flex min-h-11 items-center gap-4">
+    @foreach ($years as $year => $links)
+        <section class="mb-14">
+            <div class="mb-8 flex items-baseline gap-4">
                 <h2 class="text-[2.5rem]">{{ $year }}</h2>
-                <span class="text-[0.9375rem] text-ink-muted">{{ count($clippings) }} {{ Str::plural('link', count($clippings)) }}</span>
-
-                {{-- Shown by the script when there's more than fits. --}}
-                <div data-controls class="ml-auto flex gap-2" hidden>
-                    <button type="button" data-direction="-1" aria-label="Newer links in {{ $year }}" class="clippings-button">&larr;</button>
-                    <button type="button" data-direction="1" aria-label="Older links in {{ $year }}" class="clippings-button">&rarr;</button>
-                </div>
+                <span class="text-[0.9375rem] text-ink-muted">{{ count($links) }} {{ Str::plural('link', count($links)) }}</span>
             </div>
 
-            <div class="clippings" tabindex="0" role="region" aria-label="Links from {{ $year }}">
-                @foreach ($clippings as $clipping)
-                    <x-clipping
-                        :link="$clipping['link']"
-                        :size="$clipping['size']"
-                        data-lane="{{ $clipping['lane'] }}"
-                        style="grid-area: {{ $clipping['lane'] }} / {{ $clipping['column'] }} / auto / span {{ $clipping['span'] }}"
-                    />
+            {{-- On wider screens, the right column starts a bit lower, so the clippings don't line up too neatly. --}}
+            <div class="grid items-start gap-x-8 gap-y-10 md:grid-cols-2 md:[&>:nth-child(even)]:mt-10">
+                @foreach ($links as $link)
+                    <x-clipping :$link />
                 @endforeach
             </div>
-        </clipping-strip>
+        </section>
     @endforeach
 </x-layout>

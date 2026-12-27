@@ -361,50 +361,12 @@
     @apply h-96 flex-1 object-cover rounded-card;
   }
 
-  /*
-    The link blog's clippings: a year is a full-bleed strip that scrolls sideways,
-    on a grid of narrow columns with two lanes. Each clipping spans many columns
-    (see Links\Index), so the seams in the two lanes don't line up. The strip is
-    wider than the page, so <main> clips what a classic scrollbar would add.
-  */
-  main:has(.clippings) {
-    overflow-x: clip;
-  }
-
-  .clippings {
-    --column: min(0.5rem, 2vw);
-    --edge: max(1.5rem, calc(50vw - var(--container-page) / 2 + 1.5rem));
-
-    position: relative;
-    display: grid;
-    grid-auto-columns: var(--column);
-    grid-template-rows: auto auto;
-    row-gap: 1.9rem;
-    align-items: start;
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    padding: 1.75rem var(--edge) 2.5rem;
-    overflow-x: auto;
-    scroll-padding-inline: var(--edge);
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-secondary) transparent;
-  }
-
-  .clippings:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .clippings-button {
-    @apply h-11 w-11 cursor-pointer rounded-card border border-line-strong bg-surface text-xl font-semibold hover:border-primary;
-
-    &[aria-disabled='true'] { @apply cursor-default opacity-40; }
-  }
-
+  /* A link on the link blog, as a clipping from somewhere else. */
   .clipping {
     --stock: #efe8d8;
     --tear: polygon(0 0, 100% 0, 100% calc(100% - 9px), 93% calc(100% - 3px), 86% calc(100% - 10px), 78% calc(100% - 5px), 70% 100%, 61% calc(100% - 7px), 53% calc(100% - 2px), 44% calc(100% - 11px), 35% calc(100% - 4px), 26% calc(100% - 9px), 17% calc(100% - 2px), 8% calc(100% - 8px), 0 calc(100% - 3px));
 
-    margin-right: calc(4 * var(--column));
+    min-width: 0;
 
     /* The scrap: the subject, torn out of somewhere else. */
     .scrap {
@@ -458,9 +420,6 @@
       a { @apply inline-block py-2 font-system text-sm font-medium text-ink-muted; }
     }
 
-    &.size-short h3 { font-size: 2.375rem; line-height: 1; }
-    &.size-long h3 { font-size: 1.5rem; }
-
     &.leans-right .scrap { margin-inline: 0.8rem -0.6rem; rotate: 0.9deg; }
 
     &.tear-0 { --tear: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 calc(100% - 6px)); }
@@ -502,13 +461,6 @@
       border-radius: 2px;
       box-shadow: 0 1px 1px rgb(46 42 36 / 0.4);
       mask: none;
-    }
-
-    /* An uneven top edge for the upper lane. */
-    &[data-lane='1'] {
-      &.drop-1 { margin-top: 1.5rem; }
-      &.drop-2 { margin-top: 0.5rem; }
-      &.drop-3 { margin-top: 2.25rem; }
     }
   }
 }

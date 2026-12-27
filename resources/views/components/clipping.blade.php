@@ -1,4 +1,4 @@
-@props(['link', 'size'])
+@props(['link'])
 
 {{--
     The subject on a torn-out scrap, fastened to a sheet with the start of the commentary (see .clipping in app.css).
@@ -7,12 +7,10 @@
 --}}
 <article {{ $attributes->class([
     'clipping',
-    "size-{$size}",
     'tear-'.$link->id % 4,
     'stock-'.$link->id % 5,
     'label-'.$link->id % 3,
     'fastener-'.$link->id % 7,
-    'drop-'.$link->id % 4,
     'leans-right' => $link->id % 2 === 0,
 ]) }}>
     <div class="scrap">
