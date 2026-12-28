@@ -1,10 +1,5 @@
 @props(['link'])
 
-{{--
-    The subject on a torn-out scrap, fastened to a sheet with the start of the commentary (see .clipping in app.css).
-    Its look follows from the ID, so it stays the same when links are added. The cycles have different lengths, which
-    keeps combinations from repeating quickly.
---}}
 <article {{ $attributes->class([
     'clipping',
     'tear-'.$link->id % 4,

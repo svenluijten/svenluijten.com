@@ -65,7 +65,7 @@
                             </a>
                         </td>
                         <td class="py-3 px-4 align-text-top">Atom</td>
-                        <td class="py-3 px-4 align-text-top">Links to things I found elsewhere, with my commentary. Titles open the linked page. Sorted by publish date, latest first.</td>
+                        <td class="py-3 px-4 align-text-top">Interesting links I found online. Sorted by publish date, latest first.</td>
                     </tr>
                 </tbody>
             </table>

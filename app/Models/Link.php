@@ -46,7 +46,6 @@ class Link extends Model
             get: function () {
                 $text = StripMarkdown::make()->execute($this->attributes['content']);
 
-                // Not Str::limit() with preserveWords: it strips tags, which drops everything after a "<".
                 return Str::length($text) <= 120
                     ? $text
                     : Str::beforeLast(Str::substr($text, 0, 121), ' ').'...';
