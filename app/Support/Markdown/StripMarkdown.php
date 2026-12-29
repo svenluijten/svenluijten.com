@@ -23,6 +23,9 @@ class StripMarkdown
         // Remove headers: # Header
         $text = preg_replace('/^#{1,6}(\s)+/m', '$1', $text);
 
+        // Remove blockquote markers: > Quote
+        $text = preg_replace('/^[ \t]*(>[ \t]?)+/m', '', $text);
+
         // Remove list markers: -, *, +, 1.
         $text = preg_replace('/^\s*[-*+]\s+/m', '', $text);
         $text = preg_replace('/^\s*\d+\.\s+/m', '', $text);

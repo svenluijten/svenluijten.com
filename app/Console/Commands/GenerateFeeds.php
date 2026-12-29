@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Actions\GetAllFeedArticles;
 use App\Actions\GetAllFeedBlogPosts;
 use App\Actions\GetAllFeedConcerts;
+use App\Actions\GetAllFeedLinks;
 use App\Feeds\FeedItem;
 use DateTimeInterface;
 use Illuminate\Console\Command;
@@ -21,8 +22,9 @@ class GenerateFeeds extends Command
         $articles = GetAllFeedArticles::make()->execute();
         $concerts = GetAllFeedConcerts::make()->execute();
         $blogPosts = GetAllFeedBlogPosts::make()->execute();
+        $links = GetAllFeedLinks::make()->execute();
 
-        $content = collect([...$articles, ...$concerts, ...$blogPosts])->sortByDesc('published');
+        $content = collect([...$articles, ...$concerts, ...$blogPosts, ...$links])->sortByDesc('published');
 
         $this->info('Generating "all" feed...');
 
@@ -31,7 +33,7 @@ class GenerateFeeds extends Command
             id: route('archive'),
             title: 'Sven Luijten',
             subtitle: 'All of Sven Luijten\'s posts.',
-            updated: $content->max('published'),
+            updated: $content->max('published') ?? now(),
             author: 'Sven Luijten',
             entries: $content->toArray(),
         );
@@ -43,7 +45,7 @@ class GenerateFeeds extends Command
             id: route('articles.index'),
             title: 'Sven Luijten - Articles',
             subtitle: 'All of Sven Luijten\'s articles.',
-            updated: $articles->max('published'),
+            updated: $articles->max('published') ?? now(),
             author: 'Sven Luijten',
             entries: $articles->toArray(),
         );
@@ -55,7 +57,7 @@ class GenerateFeeds extends Command
             id: route('concerts.index'),
             title: 'Sven Luijten - Concerts',
             subtitle: 'All of Sven Luijten\'s concerts.',
-            updated: $concerts->max('published'),
+            updated: $concerts->max('published') ?? now(),
             author: 'Sven Luijten',
             entries: $concerts->toArray(),
         );
@@ -67,9 +69,21 @@ class GenerateFeeds extends Command
             id: route('blog.index'),
             title: 'Sven Luijten - Blog Posts',
             subtitle: 'All of Sven Luijten\'s blog posts.',
-            updated: $blogPosts->max('published'),
+            updated: $blogPosts->max('published') ?? now(),
             author: 'Sven Luijten',
             entries: $blogPosts->toArray(),
+        );
+
+        $this->info('Generating "links" feed...');
+
+        $this->writeFeed(
+            fileName: 'links.xml',
+            id: route('links.index'),
+            title: 'Sven Luijten - Links',
+            subtitle: 'All of Sven Luijten\'s links.',
+            updated: $links->max('published') ?? now(),
+            author: 'Sven Luijten',
+            entries: $links->toArray(),
         );
 
         $this->info('Successfully generated all feeds.');
@@ -86,6 +100,7 @@ class GenerateFeeds extends Command
             'articles.xml' => route('articles.index'),
             'concerts.xml' => route('concerts.index'),
             'blog-posts.xml' => route('blog.index'),
+            'links.xml' => route('links.index'),
             'all.xml' => route('archive'),
             default => null,
         };
